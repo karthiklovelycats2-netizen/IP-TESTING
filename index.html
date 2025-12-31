@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTMS-NKTRL — Device Status</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>HTMS-NKTRL — DEVICE STATUS</h1>
+      <button id="check-all-btn" class="check-all-btn">Check All Devices</button>
+    </div>
+  </header>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IP Testing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        .box {
+            background: #eef2f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>IP Testing Page</h1>
+
+    <div class="box">
+        <strong>Public IP Address:</strong>
+        <p id="ip">Loading...</p>
+    </div>
+
+    <div class="box">
+        <strong>Browser Information:</strong>
+        <p id="browser"></p>
+    </div>
+
+    <div class="box">
+        <strong>Network Status:</strong>
+        <p class="status" id="status">Checking...</p>
+    </div>
+
+    <button onclick="checkConnection()">Re-Test Connection</button>
+</div>
+
+<script>
+    // Get Public IP
+    fetch("https://api.ipify.org?format=json")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("ip").innerText = data.ip;
+        })
+        .catch(() => {
+            document.getElementById("ip").innerText = "Unable to fetch IP";
+        });
+
+    // Browser Info
+    document.getElementById("browser").innerText = navigator.userAgent;
+
+    // Connection Test
+    function checkConnection() {
+        document.getElementById("status").innerText = "Testing...";
+        fetch("https://www.google.com", { mode: "no-cors" })
+            .then(() => {
+                document.getElementById("status").innerText = "Online ✅";
+            })
+            .catch(() => {
+                document.getElementById("status").innerText = "Offline ❌";
+            });
+    }
+
+    checkConnection();
+</script>
+
+</body>
+</html>
+
+  
+
+  
+
+
+  <!-- Hero / Intro section -->
+  <div class="hero" role="region" aria-label="Intro">
+    <div class="features">
+      <div class="feature">
+        <div class="icon">✓</div>
+        <div class="label">Total Device Online: <span id="online-count">0</span></div>
+      </div>
+      <div class="feature danger">
+        <div class="icon">★</div>
+        <div class="label">Total Device Offline: <span id="offline-count">0</span></div>
+      </div>
+      <div class="feature">
+        <div class="icon">�</div>
+        <div class="label">TOTAL CCTV - 11</div>
+      </div>
+      <div class="feature">
+        <div class="icon">🖥</div>
+        <div class="label">TOTAL VMS - 8</div>
+      </div>
+      <div class="feature">
+        <div class="icon">🚦</div>
+        <div class="label">TOTAL ATCC - 4</div>
+      </div>
+      <div class="feature">
+        <div class="icon">🌡</div>
+        <div class="label">TOTAL MET - 02</div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="video-placeholder has-image"><span class="hero-title">NKTRL-HTMS</span></div>
+    </div>
+  </div>
+
+  
+
+  <main>
+    <div id="devices" class="devices"></div>
+  </main>
+
+  <footer></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
